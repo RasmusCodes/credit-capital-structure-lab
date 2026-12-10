@@ -104,6 +104,12 @@
 .rung .pct { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .rung.fulcrum .name { font-weight: 650; }
 .rung.fulcrum .name::after { content: " fulcrum"; font-size: 10.5px; font-weight: 600; color: var(--c-accent); text-transform: uppercase; letter-spacing: .05em; margin-left: 4px; }
+@media (max-width: 600px) {
+  /* phones: wrap claim names and put the legal entity on its own line instead of cutting both off */
+  .rung { grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 48px; }
+  .rung .name { white-space: normal; overflow-wrap: break-word; }
+  .rung .name small { display: block; }
+}
 .keyrow { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--c-muted); margin-top: 10px; }
 .keyrow span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--k); }
 .keyrow span.unrec::before { background: transparent; border: 1px dashed var(--c-rule-strong); }
@@ -138,6 +144,8 @@ details.data summary { cursor: pointer; color: var(--c-muted); }
 
 .simbtn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--c-accent); background: var(--c-accent); color: var(--accent-ink, #fff); cursor: pointer; font-weight: 600; }
 .simbtn:disabled { opacity: .6; cursor: progress; }
+.simctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; max-width: 100%; }
+.simctl select { min-width: 0; max-width: 100%; padding: 6px 8px; border: 1px solid var(--c-rule-strong); border-radius: 8px; background: var(--c-surface); }
 .note { font-size: 12px; color: var(--c-muted); margin-top: 8px; }
 .clab .loading { padding: 40px; text-align: center; color: var(--c-muted); }
 .clab .err { color: var(--bad); }

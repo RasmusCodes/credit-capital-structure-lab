@@ -10,10 +10,10 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.26", "scipy>=1.11"]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "python-dateutil>=2.8"]
 
 [project.optional-dependencies]
-research = ["pandas>=2.1", "matplotlib>=3.8", "requests>=2.31", "pypdf>=4"]
+research = ["matplotlib>=3.8", "requests>=2.31", "pypdf>=4"]
 dev = ["pytest>=8"]
 
 [tool.setuptools.packages.find]

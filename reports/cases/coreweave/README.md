@@ -131,7 +131,7 @@ Tightest bound: 2029-01-19 $5 put, bid 0.72 / ask 1.12 (open interest 4950): ris
 
 ## CDS (22 October 2026 snapshot)
 
-Markit 5Y par spread 1,140.6bp; our converter turns the conventional spread into 19.81 points upfront against Markit's 19.834.
+Markit 5Y par spread 1,140.6bp; the lab's ISDA-style converter turns the conventional spread into 19.81 points upfront against Markit's 19.834.
 
 | Bond (BondTerminal 22 Oct) | Price | Par-equivalent CDS | CDS at bond maturity | Basis |
 |---|---|---|---|---|

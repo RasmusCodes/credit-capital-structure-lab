@@ -208,7 +208,7 @@ def case_report(cid):
     if a.get("cds"):
         c = a["cds"]
         L += ["## CDS (22 October 2026 snapshot)", "",
-              f"Markit 5Y par spread {c['quote']['par_spread_bp']:,.1f}bp; our converter turns the conventional spread into "
+              f"Markit 5Y par spread {c['quote']['par_spread_bp']:,.1f}bp; the lab's ISDA-style converter turns the conventional spread into "
               f"{c['upfront_check_pct']:.2f} points upfront against Markit's {c['upfront_reported_pct']:.3f}.", "",
               "| Bond (BondTerminal 22 Oct) | Price | Par-equivalent CDS | CDS at bond maturity | Basis |", "|---|---|---|---|---|"]
         for b in c["basis"]:

@@ -350,7 +350,7 @@ function buildMain() {
     </div>
     <div class="panel"><div class="panel-head"><div><h3>Securities under stress</h3><p class="sub">Model prices per 100 face (equity per share) as the asset value or volatility moves, and in a default at the value set on the left.</p></div></div><div class="tblwrap" id="cl-stress"></div></div>
     <div class="panel"><div class="panel-head"><div><h3>Simulate default scenarios</h3><p class="sub">2,000 risk-neutral asset paths to the horizon. Each default goes through the waterfall at the asset value it happened at.</p></div>
-      <div><label class="sub" for="cl-simclaim">Recovery of </label><select id="cl-simclaim"></select> <button class="simbtn" id="cl-simrun">Run simulation</button></div></div>
+      <div class="simctl"><label class="sub" for="cl-simclaim">Recovery of</label><select id="cl-simclaim"></select><button class="simbtn" id="cl-simrun">Run simulation</button></div></div>
       <div id="cl-simout"><p class="note">Press run. Paths use the asset value, volatility, horizon and barrier set on the left.</p></div></div>` : ""}
     ${c.signals && c.signals.length ? `<div class="panel"><div class="panel-head"><div><h3>Relative-value signals</h3><p class="sub">From the scanner over the case analysis (20 Nov 2026 data). Candidates for research, each with the frictions that can keep the gap open.</p></div></div><div class="sigs" id="cl-sigs"></div></div>` : ""}
     <p class="note">Model and data: <a href="${REPO}">github.com/RasmusCodes/credit-capital-structure-lab</a>. Prices are dated snapshots; nothing here is investment advice.</p>`;

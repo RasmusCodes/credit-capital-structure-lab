@@ -54,7 +54,8 @@ class Case:
 def treasury_curve(date: str) -> ZeroCurve:
     year = date[:4]
     path = ROOT / "data" / "snapshots" / f"ust_par_curve_{year}.csv"
-    rows = list(csv.DictReader(open(path)))
+    with open(path, encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
     rows = [r for r in rows if r["Date"] <= date]
     row = rows[-1]
     return ZeroCurve.from_treasury_par({TREASURY_TENORS[k]: float(v) for k, v in row.items()

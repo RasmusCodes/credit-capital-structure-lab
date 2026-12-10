@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def ust_curve(date: str) -> ZeroCurve:
-    rows = list(csv.DictReader(open(ROOT / "data" / "snapshots" / "ust_par_curve_2026.csv")))
+    with open(ROOT / "data" / "snapshots" / "ust_par_curve_2026.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
     row = [r for r in rows if r["Date"] == date][0]
     return ZeroCurve.from_treasury_par({TREASURY_TENORS[k]: float(v) for k, v in row.items()
                                         if k in TREASURY_TENORS and v})
@@ -139,7 +140,7 @@ def test_bootstrap_and_fit_recover_piecewise_curve():
 # ------------------------------------------------------------------ CDS
 def test_cds_reproduces_markit_coreweave_upfront():
     """Markit 5Y official close 22-Oct-2026 (LSEG CDSOV): conventional spread 1,167.011bp, coupon 500bp,
-    R 40%, upfront 19.834%. Our converter on the Treasury curve must agree within 0.05 points."""
+    R 40%, upfront 19.834%. The converter on the Treasury curve must agree within 0.05 points."""
     zc = ust_curve("2026-10-22")
     mat = cds.standard_maturity("2026-10-22", 5)
     assert mat == dt.date(2031, 12, 20)

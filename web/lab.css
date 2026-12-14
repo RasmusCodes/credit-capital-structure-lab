@@ -142,7 +142,8 @@ details.data summary { cursor: pointer; color: var(--c-muted); }
 .sig .f span { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--c-surface-2); color: var(--c-muted); }
 .conf { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--c-muted); }
 
-.simbtn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--c-accent); background: var(--c-accent); color: var(--accent-ink, #fff); cursor: pointer; font-weight: 600; }
+/* .clab .simbtn, not .simbtn: ".clab button { color: inherit }" above would otherwise win and paint body ink on the accent */
+.clab .simbtn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--c-accent); background: var(--c-accent); color: var(--accent-ink, #fff); cursor: pointer; font-weight: 600; }
 .simbtn:disabled { opacity: .6; cursor: progress; }
 .simctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; max-width: 100%; }
 .simctl select { min-width: 0; max-width: 100%; padding: 6px 8px; border: 1px solid var(--c-rule-strong); border-radius: 8px; background: var(--c-surface); }
